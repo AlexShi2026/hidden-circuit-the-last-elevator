@@ -31,8 +31,11 @@
     <script type="text/javascript" src="./assets/js/loader.js?v={{ site.github.build_revision }}"></script>
     <script type="text/javascript" src="./assets/js/custom.js?v={{ site.github.build_revision }}"></script>
     <style>
-        body {
-            background: black;
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
             color: white;
             font-family: monospace;
             overflow: hidden;
@@ -43,17 +46,23 @@
             background: transparent;
         }
 
+        /* The MakeCode hideSimButtons mode leaves a small horizontal inset.
+           Extend the simulator frame slightly to keep the actual game centered. */
         iframe {
-            position: absolute;
+            position: fixed;
             top: 0;
-            left: 0;
-            width: 100%;
-            height: calc(100% - 1.5em);
+            left: -2rem;
+            width: calc(100vw + 2rem);
+            height: 100vh;
             border: none;
         }
 
         .nofooter iframe {
-            height: 100%;
+            height: 100vh;
+        }
+
+        footer, #fullscreen {
+            display: none !important;
         }
 
         footer {
@@ -164,22 +173,20 @@
     <script type="text/javascript">
         makeCodeRun({ js: "./assets/js/binary.js?v={{ site.github.build_revision }}" });
 
-        if (window.location && window.location.search) {
-            var noFooter = /nofooter=1/i.test(window.location.search);
-            var embed = /embed=1/i.test(window.location.search);
-            var root = document.querySelector("#root");
+        var noFooter = true;
+        var embed = /embed=1/i.test(window.location.search);
+        var root = document.querySelector("#root");
 
-            if (noFooter) {
-                var footer = document.querySelector("#footer");
-                if (root)
-                    root.className += " nofooter";
-                if (footer)
-                    footer.remove();
-            }
+        if (noFooter) {
+            var footer = document.querySelector("#footer");
+            if (root)
+                root.className += " nofooter";
+            if (footer)
+                footer.remove();
+        }
 
-            if (embed && root) {
-                root.className += " embed";
-            }
+        if (embed && root) {
+            root.className += " embed";
         }
     </script>
 </body>
