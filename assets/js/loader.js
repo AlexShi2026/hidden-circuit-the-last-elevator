@@ -36,9 +36,15 @@ function makeCodeRun(options) {
                 ap.innerText = "v" + meta.version;
                 vel.appendChild(ap);
             }
-            // load simulator with correct version
+            // Hidden Circuit desktop player: use the official MakeCode simulator flags
+            // to hide the console controls and let the game screen fill the iframe.
+            var simulatorUrl = new URL(meta.simUrl, window.location.href);
+            simulatorUrl.searchParams.set("hideSimButtons", "1");
+            simulatorUrl.searchParams.set("fullscreen", "1");
+            simulatorUrl.searchParams.set("autofocus", "1");
+            simulatorUrl.searchParams.set("nofooter", "1");
             document.getElementById("simframe")
-                .setAttribute("src", meta.simUrl);
+                .setAttribute("src", simulatorUrl.toString());
             initFullScreen();
         })
     }
