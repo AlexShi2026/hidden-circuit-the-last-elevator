@@ -1,5 +1,6 @@
 {
     "name": "The Last Elevator",
+    "version": "0.1.0",
     "description": "V7.9.1: both language options visible in Blocks editor; game logic and movement speed unchanged",
     "dependencies": {
         "device": "*",
